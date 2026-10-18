@@ -716,3 +716,37 @@
 		}
 	}
 }
+
+// Service-provider header only; directory cards and normal Member profiles stay unchanged.
+#pc-wrap.tripora-agents-shell .agent-profile-card {
+ background: #fff; border: 1px solid $tripora-border; border-radius: 26px;
+ box-shadow: 0 10px 30px rgba(0, 0, 0, .07); padding: 30px;
+ .agent-profile-top { display: grid; grid-template-columns: 210px minmax(0, 1fr) 225px; align-items: center; gap: 30px; }
+ .agent-profile-image.MuiAvatar-root { width: 210px; height: 210px; border-radius: 22px; font-size: 64px; background: $tripora-surface-soft; color: $tripora-primary-hover; img { object-fit: cover; } }
+ .agent-profile-information { min-width: 0; }
+ .agent-profile-eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: .15em; color: $tripora-primary-hover; background: $tripora-surface-accent; border-radius: 7px; padding: 6px 10px; font-size: 10px; font-weight: 700; }
+ h1 { font-size: clamp(28px, 3vw, 42px); font-weight: 700; line-height: 1.18; letter-spacing: -.8px; overflow-wrap: anywhere; margin: 12px 0 8px; }
+ .agent-profile-username { color: $tripora-muted; font-size: 14px; margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+ .agent-profile-location { display: flex; align-items: center; gap: 7px; color: $tripora-muted; font-size: 13px; line-height: 1.6; margin: 18px 0 0; overflow-wrap: anywhere; svg { flex-shrink: 0; color: $tripora-primary-hover; } }
+ .agent-profile-actions { display: flex; flex-direction: column; gap: 9px; min-width: 0;
+  .MuiButton-root { width: 100%; min-height: 44px; border-radius: 11px; padding: 9px 12px; font-size: 13px; line-height: 1.4; white-space: normal; text-align: left; }
+  .MuiButton-startIcon { flex-shrink: 0; }
+  small { display: block; font-size: 10px; font-weight: 400; line-height: 1.5; margin-top: 2px; overflow-wrap: anywhere; }
+  .MuiButton-outlined { border-color: $tripora-border; background: #fff; &:hover { background: #f6f7f8; border-color: #c9ccd0; } }
+  .agent-profile-message.MuiButton-root { color: $tripora-primary-hover; border-color: #f0d4c2; }
+  .agent-profile-follow { min-height: 30px; padding: 4px; color: $tripora-muted; font-size: 12px; }
+ }
+ .agent-profile-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 28px; padding-top: 24px; border-top: 1px solid $tripora-border;
+  > div { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 0 10px; text-align: center; min-width: 0; border-right: 1px solid $tripora-border; &:last-child { border-right: 0; } }
+  svg { color: $tripora-primary-hover; font-size: 20px; }
+  strong { font-size: 22px; font-weight: 700; line-height: 1.25; }
+  span { color: $tripora-muted; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+ }
+ .agent-profile-about { border-top: 1px solid $tripora-border; margin-top: 24px; padding-top: 20px;
+  h2 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+  p { font-size: 13px; color: $tripora-muted; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+ }
+ @media (max-width: 1000px) { .agent-profile-top { grid-template-columns: 180px minmax(0, 1fr) 195px; gap: 20px; } .agent-profile-image.MuiAvatar-root { width: 180px; height: 190px; } }
+ @media (max-width: 800px) { padding: 24px; .agent-profile-top { grid-template-columns: 160px minmax(0, 1fr); } .agent-profile-image.MuiAvatar-root { width: 160px; height: 170px; } .agent-profile-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ @media (max-width: 520px) { padding: 20px; border-radius: 22px; .agent-profile-top { grid-template-columns: 1fr; gap: 20px; } .agent-profile-image.MuiAvatar-root { width: 100%; height: 225px; } .agent-profile-actions { grid-template-columns: 1fr; } .agent-profile-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 0; > div:nth-child(3n) { border-right: 0; } } }
+}

@@ -237,6 +237,7 @@ const TravelPackageHeaderFilter = () => {
 						/>
 						<TextField
 							label={t('home.hero.city')}
+							InputLabelProps={{ shrink: true }}
 							placeholder={t('home.hero.cityExample')}
 							value={values.city}
 							InputProps={{ endAdornment: clearAdornment('city') }}

@@ -12,7 +12,7 @@ import toast from 'react-hot-toast';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import MessageAgentButton from '../../libs/components/messaging/MessageAgentButton';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import PeopleOutlineIcon from '@mui/icons-material/PeopleOutline';
 import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
@@ -441,15 +441,7 @@ const TravelPackageDetail: NextPage = () => {
 										{t(followed ? 'detail.unfollow' : 'detail.follow')}
 									</Button>
 								)}
-								<Button
-									className="agent-message"
-									variant="contained"
-									type="button"
-									startIcon={<ChatBubbleOutlineIcon />}
-									onClick={() => toast(t('detail.messagingSoon'))}
-								>
-									{t('detail.messageAgent')}
-								</Button>
+								{member && <MessageAgentButton className="agent-message" memberId={member._id} memberType={member.memberType} />}
 							</Stack>
 						</aside>
 					</Stack>

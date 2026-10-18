@@ -473,7 +473,9 @@
     "noArticles": "暂无文章。",
     "packagesError": "无法加载旅行套餐。",
     "noPackages": "暂无旅行套餐。",
-    "clearSearch": "清除代理姓名搜索"
+    "clearSearch": "清除代理姓名搜索",
+    "callAgent": "致电代理",
+    "sendEmail": "发送邮件"
   },
   "authPage": {
     "seoTitle": "Tripora — 登录或创建账户",
@@ -849,5 +851,34 @@
     "deleteConfirm": "确定删除这条评论吗？",
     "cancel": "取消",
     "save": "保存"
+  },
+  "messaging": {
+    "title": "消息",
+    "description": "在这里集中查看旅行相关对话。",
+    "conversation": "对话",
+    "history": "对话消息",
+    "unread": "消息（{{count}} 条未读）",
+    "signIn": "请登录后向旅行代理发送消息。",
+    "messageAgent": "联系代理",
+    "empty": "暂无消息",
+    "emptyUser": "查找旅行代理或浏览旅行套餐，开始对话。",
+    "emptyAgent": "旅行者联系您后，咨询消息将显示在这里。",
+    "select": "请选择对话",
+    "selectDescription": "选择一个对话以查看消息。",
+    "start": "开始对话",
+    "write": "输入消息…",
+    "send": "发送",
+    "read": "已读",
+    "sent": "已发送",
+    "back": "返回消息列表",
+    "loading": "正在加载消息…",
+    "retry": "重试",
+    "error": "无法加载消息，请重试。",
+    "sendError": "消息发送失败，请重试。",
+    "readError": "无法将消息标记为已读。",
+    "roleRestricted": "私信功能仅供旅行者和旅行代理使用。",
+    "earlier": "加载更早的消息",
+    "pages": "对话列表分页",
+    "inbox": "收件箱"
   }
 }

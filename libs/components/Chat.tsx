@@ -52,7 +52,6 @@ const Chat = ({
 		if (!socket) return;
 		const handleSocketMessage = (msg: MessageEvent) => {
 			const data = JSON.parse(msg.data);
-			console.log('📩 WebSocket message received:', data);
 
 			switch (data.event) {
 				case 'info':
@@ -68,14 +67,14 @@ const Chat = ({
 					setMessagesList((prev) => [...prev, newMessage]);
 					break;
 				default:
-					console.warn('❓ Unknown event:', data);
+					break;
 			}
 		};
 
-		socket.onmessage = handleSocketMessage;
+		socket.addEventListener('message', handleSocketMessage);
 
 		return () => {
-			socket.onmessage = null;
+			socket.removeEventListener('message', handleSocketMessage);
 		};
 	}, [socket]);
 

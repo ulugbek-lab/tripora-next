@@ -38,8 +38,8 @@ const withLayoutMain = (Component: any) => {
 					<a className="home-skip-link" href="#home-main">
 						{t('home.seo.skip')}
 					</a>
-					<HomeNavigation />
-					<HomeHeroBanner videoEnabled={true}>
+					<HomeHeroBanner>
+						<HomeNavigation />
 						<TravelPackageHeaderFilter />
 					</HomeHeroBanner>
 					<Stack component="main" id="home-main">

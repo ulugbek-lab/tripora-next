@@ -479,7 +479,9 @@
     "packageCount_other": "{{count}} travel packages",
     "viewCount_one": "{{count}} view",
     "viewCount_other": "{{count}} views",
-    "clearSearch": "Clear agent-name search"
+    "clearSearch": "Clear agent-name search",
+    "callAgent": "Call agent",
+    "sendEmail": "Send email"
   },
   "authPage": {
     "seoTitle": "Tripora — Sign in or create an account",
@@ -857,5 +859,34 @@
     "deleteConfirm": "Delete this comment?",
     "cancel": "Cancel",
     "save": "Save"
+  },
+  "messaging": {
+    "title": "Messages",
+    "description": "Keep your travel conversations in one place.",
+    "conversation": "Conversation",
+    "history": "Conversation messages",
+    "unread": "Messages ({{count}} unread)",
+    "signIn": "Sign in to message a travel agent.",
+    "messageAgent": "Message agent",
+    "empty": "No messages yet",
+    "emptyUser": "Find a travel agent or explore trip packages to start a conversation.",
+    "emptyAgent": "Traveller inquiries will appear here when someone contacts you.",
+    "select": "Choose a conversation",
+    "selectDescription": "Select a conversation to view your messages.",
+    "start": "Start a conversation",
+    "write": "Write a message…",
+    "send": "Send",
+    "read": "Read",
+    "sent": "Sent",
+    "back": "Back to messages",
+    "loading": "Loading messages…",
+    "retry": "Retry",
+    "error": "Unable to load messages. Please try again.",
+    "sendError": "Your message could not be sent. Please try again.",
+    "readError": "Unable to mark messages as read.",
+    "roleRestricted": "Private messaging is available to travellers and travel agents.",
+    "earlier": "Load earlier messages",
+    "pages": "Conversation pages",
+    "inbox": "Inbox"
   }
 }

@@ -45,28 +45,27 @@ const tokenRefreshLink = new TokenRefreshLink({
 	handleError: () => { void logOut(); },
 });
 
+let sharedSocketClient: LoggingWebSocket | undefined;
+export function syncSocketAuth() { sharedSocketClient?.syncAuth(); }
+
 // Custom WebSocket client
 class LoggingWebSocket {
-	private socket: WebSocket;
-
-	constructor(url: string) {
-		this.socket = new WebSocket(`${url}?token=${getJwtToken()}`);
-		socketVar(this.socket);
-
-		this.socket.onopen = () => {
-			console.log('WebSocket connected ');
-		};
-		this.socket.onmessage = (msg) => {
-			console.log('WebSocket message received: ', msg.data);
-		};
-
-		this.socket.onerror = (error) => {
-			console.error('WebSocket error: ', error);
-		};
-		this.socket.onclose = () => {
-			console.log('WebSocket disconnected');
-		};
-	}
+ private socket!: WebSocket;
+ private token = '';
+ constructor(private url: string) {
+  sharedSocketClient = this;
+  this.connect();
+ }
+ private connect() {
+  this.token = getJwtToken() || '';
+  this.socket = new WebSocket(`${this.url}?token=${encodeURIComponent(this.token)}`);
+  socketVar(this.socket);
+ }
+ public syncAuth() {
+  if (this.token === (getJwtToken() || '') && [WebSocket.CONNECTING, WebSocket.OPEN].includes(this.socket.readyState)) return;
+  this.socket.close();
+  this.connect();
+ }
 
 	send(data: string | ArrayBuffer | SharedArrayBuffer | Blob | ArrayBufferView) {
 		this.socket.send(data);

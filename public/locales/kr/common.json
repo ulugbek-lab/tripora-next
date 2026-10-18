@@ -473,7 +473,9 @@
     "noArticles": "아직 게시글이 없습니다.",
     "packagesError": "여행 패키지를 불러올 수 없습니다.",
     "noPackages": "아직 여행 패키지가 없습니다.",
-    "clearSearch": "에이전트 이름 검색 지우기"
+    "clearSearch": "에이전트 이름 검색 지우기",
+    "callAgent": "에이전트에게 전화",
+    "sendEmail": "이메일 보내기"
   },
   "authPage": {
     "seoTitle": "Tripora — 로그인 또는 계정 만들기",
@@ -849,5 +851,34 @@
     "deleteConfirm": "이 댓글을 삭제하시겠습니까?",
     "cancel": "취소",
     "save": "저장"
+  },
+  "messaging": {
+    "title": "메시지",
+    "description": "여행 관련 대화를 한곳에서 확인하세요.",
+    "conversation": "대화",
+    "history": "대화 메시지",
+    "unread": "메시지 (읽지 않음 {{count}}개)",
+    "signIn": "여행 에이전트에게 메시지를 보내려면 로그인하세요.",
+    "messageAgent": "에이전트에게 메시지",
+    "empty": "아직 메시지가 없습니다",
+    "emptyUser": "여행 에이전트나 여행 상품을 찾아 대화를 시작하세요.",
+    "emptyAgent": "여행자가 연락하면 문의가 여기에 표시됩니다.",
+    "select": "대화를 선택하세요",
+    "selectDescription": "메시지를 보려면 대화를 선택하세요.",
+    "start": "대화를 시작하세요",
+    "write": "메시지를 입력하세요…",
+    "send": "보내기",
+    "read": "읽음",
+    "sent": "전송됨",
+    "back": "메시지 목록으로",
+    "loading": "메시지를 불러오는 중…",
+    "retry": "다시 시도",
+    "error": "메시지를 불러올 수 없습니다. 다시 시도해 주세요.",
+    "sendError": "메시지를 보내지 못했습니다. 다시 시도해 주세요.",
+    "readError": "메시지를 읽음으로 표시하지 못했습니다.",
+    "roleRestricted": "개인 메시지는 여행자와 여행 에이전트가 이용할 수 있습니다.",
+    "earlier": "이전 메시지 불러오기",
+    "pages": "대화 목록 페이지",
+    "inbox": "받은 메시지"
   }
 }

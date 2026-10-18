@@ -12,6 +12,7 @@ import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined
 import CloseIcon from '@mui/icons-material/Close';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import toast from 'react-hot-toast';
+import MessagesNavigation from '../messaging/MessagesNavigation';
 import { userVar } from '../../../apollo/store';
 import { packageImageUrl } from '../travelPackage/TravelPackageCard';
 import { logOut } from '../../auth';
@@ -78,6 +79,8 @@ const HomeNavigation = () => {
 					component={Link}
 					href="/trip-planner"
 					className="home-ai-entry"
+					aria-label={t('tripPlanner.aiEntry')}
+					title={t('tripPlanner.aiEntry')}
 					startIcon={<AutoAwesomeIcon />}
 					aria-current={router.pathname === '/trip-planner' ? 'page' : undefined}
 				>
@@ -120,6 +123,7 @@ const HomeNavigation = () => {
 						</MenuItem>
 					))}
 				</Menu>
+				<MessagesNavigation />
 				<IconButton
 					className="home-notification-control"
 					aria-label={t('home.nav.notifications')}
