@@ -1,38 +1,67 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Tripora — Frontend
 
-## Getting Started
+Tripora is a full-stack travel-oriented portfolio application. This repository contains the Next.js client and connects to a separate NestJS GraphQL backend.
 
-First, run the development server:
+[Backend repository](https://github.com/ulugbek-lab/tripora) · [Developer portfolio](https://chris-portfolio-iota.vercel.app)
+
+## Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 14, React 18 |
+| Language | TypeScript |
+| API integration | Apollo Client, GraphQL, Axios |
+| UI | Material UI, Emotion, Sass |
+| Localization tooling | next-i18next |
+| Analytics dependency | PostHog |
+
+The backend provides member accounts, listing discovery and management, favorites, articles, comments, likes, views, follows and native WebSocket messaging. See the backend documentation for domain modules, authentication and implementation references.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    Browser["React / Next.js UI"] -->|GraphQL| API["NestJS / Apollo API"]
+    Browser <-->|WebSocket| WS["NestJS WebSocket gateway"]
+    API --> DB[("MongoDB")]
+```
+
+## Local setup
+
+First configure and start the [Tripora backend](https://github.com/ulugbek-lab/tripora). Its default API port is 3000.
+
+```bash
+git clone https://github.com/ulugbek-lab/tripora-next.git
+cd tripora-next
+git checkout modification
+npm install
+```
+
+Create a local `.env.local` file with values appropriate for your backend. The variables below are exposed through the Next.js configuration; do not put secrets in them.
+
+```dotenv
+REACT_APP_API_URL=http://localhost:3000
+REACT_APP_API_GRAPHQL_URL=http://localhost:3000/graphql
+REACT_APP_API_WS=ws://localhost:3000
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The development script uses port **3001**. Open http://localhost:3001.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Build and lint
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```bash
+npm run build
+npm run lint
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+These scripts are defined in package.json. Their current pass status has not been established by this documentation update. The frontend does not currently define a dedicated automated test script in package.json.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Project scope
 
-## Learn More
+This repository retains the legacy package name `nestar-next`. The frontend and backend are separate repositories and must be configured together for live API functionality. A frontend-only deployment does not provide the backend or database.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The current dependency versions are retained; compatibility and security review should precede framework upgrades.
