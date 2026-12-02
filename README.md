@@ -2,7 +2,7 @@
 
 Tripora is a full-stack travel-oriented portfolio application. This repository contains the Next.js client and connects to a separate NestJS GraphQL backend.
 
-[Backend repository](https://github.com/ulugbek-lab/tripora) · [Developer portfolio](https://chris-portfolio-iota.vercel.app)
+[Backend repository](https://github.com/ulugbek-lab/tripora/tree/modification) · [Developer portfolio](https://chris-portfolio-iota.vercel.app)
 
 ## Stack
 
@@ -15,7 +15,7 @@ Tripora is a full-stack travel-oriented portfolio application. This repository c
 | Localization tooling | next-i18next |
 | Analytics dependency | PostHog |
 
-The backend provides member accounts, listing discovery and management, favorites, articles, comments, likes, views, follows and native WebSocket messaging. See the backend documentation for domain modules, authentication and implementation references.
+The backend provides member accounts, travel-package discovery and management, favorites, articles, comments, likes, views, follows and persisted private messaging with WebSocket events, AI itinerary generation and Cloudinary package image uploads. See the backend documentation for domain modules, authentication and implementation references.
 
 ## System architecture
 
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Local setup
 
-First configure and start the [Tripora backend](https://github.com/ulugbek-lab/tripora). Its default API port is 3000.
+First configure and start the [Tripora backend](https://github.com/ulugbek-lab/tripora/tree/modification). Its default API port is 3009.
 
 ```bash
 git clone https://github.com/ulugbek-lab/tripora-next.git
@@ -40,9 +40,9 @@ npm install
 Create a local `.env.local` file with values appropriate for your backend. The variables below are exposed through the Next.js configuration; do not put secrets in them.
 
 ```dotenv
-REACT_APP_API_URL=http://localhost:3000
-REACT_APP_API_GRAPHQL_URL=http://localhost:3000/graphql
-REACT_APP_API_WS=ws://localhost:3000
+REACT_APP_API_URL=http://localhost:3009
+REACT_APP_API_GRAPHQL_URL=http://localhost:3009/graphql
+REACT_APP_API_WS=ws://localhost:3009
 ```
 
 ```bash
