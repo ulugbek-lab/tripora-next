@@ -34,7 +34,7 @@ First configure and start the [Tripora backend](https://github.com/ulugbek-lab/t
 git clone https://github.com/ulugbek-lab/tripora-next.git
 cd tripora-next
 git checkout modification
-npm install
+yarn install --frozen-lockfile
 ```
 
 Create a local `.env.local` file with values appropriate for your backend. The variables below are exposed through the Next.js configuration; do not put secrets in them.
@@ -62,6 +62,6 @@ These scripts are defined in package.json. Their current pass status has not bee
 
 ## Project scope
 
-This repository retains the legacy package name `nestar-next`. The frontend and backend are separate repositories and must be configured together for live API functionality. A frontend-only deployment does not provide the backend or database.
+The frontend and backend are separate repositories and must be configured together for live API functionality. A frontend-only deployment does not provide the backend or database.
 
 The current dependency versions are retained; compatibility and security review should precede framework upgrades.
